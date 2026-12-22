@@ -13,7 +13,7 @@ import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 const mockCreate = vi.fn();
 vi.mock("./anthropic", () => ({
   createMessage: mockCreate,
-  ANALYSIS_MODEL: "claude-opus-5-5",
+  ANALYSIS_MODEL: "claude-opus-5-6",
   AnalysisConfigError: class AnalysisConfigError extends Error {},
 }));
 vi.mock("./logger", () => ({

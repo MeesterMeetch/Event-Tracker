@@ -12,7 +12,7 @@ const API_VERSION = "2023-06-01";
 /** Adaptive thinking at medium effort usually lands well under a minute. */
 const REQUEST_TIMEOUT_MS = 120_000;
 
-export const ANALYSIS_MODEL = "claude-opus-5-5";
+export const ANALYSIS_MODEL = "claude-opus-5-6";
 export const ANALYSIS_EFFORT = "medium";
 /** Hard cap on thinking plus response text for one analysis. */
 const MAX_TOKENS = 16_000;

@@ -20,7 +20,7 @@ function ok(body: unknown) {
 }
 
 describe("createMessage", () => {
-  it("sends Opus 5.5 at medium effort with the system and user turns", async () => {
+  it("sends Opus 5.6 at medium effort with the system and user turns", async () => {
     fetchMock.mockResolvedValue(ok({ content: [{ type: "text", text: "{}" }] }));
 
     await createMessage("SYS", "USER");
@@ -30,7 +30,7 @@ describe("createMessage", () => {
     expect(init.headers["x-api-key"]).toBe("test-key");
     expect(init.headers["anthropic-version"]).toBe("2023-06-01");
     const body = JSON.parse(init.body);
-    expect(body.model).toBe("claude-opus-5-5");
+    expect(body.model).toBe("claude-opus-5-6");
     expect(body.output_config).toEqual({ effort: "medium" });
     expect(body.system).toBe("SYS");
     expect(body.messages).toEqual([{ role: "user", content: "USER" }]);
